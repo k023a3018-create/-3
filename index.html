@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YUTO KUROKI - Portfolio</title>
+  
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Tailwind Custom Configuration -->
+  <style type="text/tailwindcss">
+    @layer utilities {
+      /* スクロール時のフェードイン＆持ち上がりアニメーション */
+      .reveal {
+        @apply opacity-0 translate-y-24 transition-all duration-1000 ease-out;
+      }
+      .reveal.active {
+        @apply opacity-100 translate-y-0;
+      }
+    }
+  </style>
+  
+  <!-- Custom CSS -->
+  <style>
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(40px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .animate-fade-in-up {
+      animation: fadeInUp 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    
+    html, body {
+      background-color: #0b0b0b;
+      color: #e8e8e8;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      /* 縦スクロールを許可し、横スクロール（はみ出し）のみ防止 */
+      overflow-x: hidden;
+      margin: 0;
+      padding: 0;
+    }
+    
+    ::selection {
+      background-color: #5f8f92;
+      color: white;
+    }
+    
+    .font-serif {
+      font-family: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+    }
+  </style>
+</head>
+<body class="relative min-h-screen">
+
+  <!-- Background Particle Canvas (Fixed) -->
+  <canvas id="particleCanvas" class="fixed top-0 left-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Main Content wrapper -->
+  <div class="relative z-10 w-full">
+    
+    <!-- Hero Section -->
+    <section class="min-h-screen relative flex flex-col justify-end p-8 md:p-16 lg:p-24 w-full max-w-[1440px] mx-auto">
+      <div class="animate-fade-in-up">
+        <div class="flex flex-col md:flex-row md:items-end justify-between w-full mb-8">
+          <h1 class="text-5xl sm:text-7xl md:text-8xl lg:text-[10rem] font-light tracking-tighter leading-none mb-6 md:mb-0">
+            YUTO<br>
+            <span class="ml-0 md:ml-24">KUROKI</span>
+          </h1>
+          <div class="md:text-right hidden md:block w-32 h-[1px] bg-[#5f8f92] mb-4 opacity-50"></div>
+        </div>
+        
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-end w-full mt-12 md:mt-0">
+          <p class="text-sm md:text-base tracking-[0.2em] font-light text-[#879e84] uppercase mb-4 md:mb-0">
+            Illustration / Concept Art / Visual Expression
+          </p>
+          <p class="font-serif text-lg md:text-xl tracking-widest text-[#e8e8e8]/80 font-light max-w-sm md:text-right leading-relaxed">
+            静かな感情と<br class="hidden md:block">世界の輪郭を描く
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-32 md:py-48 px-8 md:px-16 lg:px-24 w-full max-w-[1440px] mx-auto">
+      <div class="reveal grid grid-cols-1 md:grid-cols-12 gap-12">
+        <div class="md:col-span-5 lg:col-span-6 hidden md:block"></div>
+        <div class="md:col-span-7 lg:col-span-6 flex flex-col items-start">
+          <h2 class="text-3xl tracking-[0.2em] font-light text-[#5f8f92] mb-12 uppercase text-xs relative">
+            <span class="absolute -left-12 top-2 w-8 h-[1px] bg-[#5f8f92]"></span>
+            About
+          </h2>
+          <div class="space-y-8 font-serif leading-loose tracking-wide text-sm md:text-base text-[#e8e8e8]/80">
+            <p>幼少期から空間の持つ「沈黙」に関心を持ち、光と影が織りなす微熱のような感情を平面に定着させる表現を探求しています。</p>
+            <p>キャラクターやコンセプトアートの領域を超え、見る者の記憶の底に触れるような、温度感のあるビジュアル制作を信条としています。計算された構図と、あえて残す余白が、無言の物語を語り出します。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Works Section (Beige Background) -->
+    <section class="bg-[#f5f5f0] text-[#111111] py-32 md:py-48 px-8 md:px-16 lg:px-24 relative">
+      <div class="w-full max-w-[1440px] mx-auto z-20 relative">
+        <div class="reveal">
+          <h2 class="text-3xl tracking-[0.2em] font-light text-[#5f8f92] mb-24 uppercase text-xs relative">
+            <span class="absolute -left-12 top-2 w-8 h-[1px] bg-[#5f8f92]"></span>
+            Selected Works
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-12 md:gap-8 lg:gap-16">
+          
+          <!-- Artwork 1 (狐透過.png) -->
+          <div class="reveal md:col-span-8 group cursor-pointer">
+            <div class="overflow-hidden bg-[#e0e0db] relative aspect-[4/3] w-full">
+              <img src="./狐透過.png" alt="Artwork 1: 狐透過" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" loading="lazy">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-700"></div>
+            </div>
+            <div class="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-700 -translate-x-4 group-hover:translate-x-0 transform">
+              <h3 class="font-serif tracking-widest text-lg mb-1">狐透過 - Translucent Fox</h3>
+              <p class="text-xs tracking-widest text-[#5f8f92] uppercase">Illustration / 2025</p>
+            </div>
+          </div>
+
+          <!-- Artwork 2 (月面.jpg) -->
+          <div class="reveal md:col-span-4 md:mt-48 group cursor-pointer">
+            <div class="overflow-hidden bg-[#e0e0db] relative aspect-[3/4] w-full">
+              <img src="./月面.jpg" alt="Artwork 2: Abstract Concept" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" loading="lazy">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-700"></div>
+            </div>
+            <div class="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-700 -translate-x-4 group-hover:translate-x-0 transform">
+              <h3 class="font-serif tracking-widest text-lg mb-1">Silent Architecture</h3>
+              <p class="text-xs tracking-widest text-[#5f8f92] uppercase">Concept Art / 2024</p>
+            </div>
+          </div>
+
+          <!-- Artwork 3 (タイトルあり.jpg) -->
+          <div class="reveal md:col-span-10 md:col-start-2 lg:col-span-8 lg:col-start-3 mt-12 md:mt-24 group cursor-pointer">
+            <div class="overflow-hidden bg-[#e0e0db] relative aspect-video w-full">
+              <img src="./タイトルあり.jpg" alt="Artwork 3: Visual Expression" class="w-full h-full object-cover transition-transform duration-1000 ease-out group-hover:scale-105" loading="lazy">
+              <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-700"></div>
+            </div>
+            <div class="mt-6 opacity-0 group-hover:opacity-100 transition-opacity duration-700 -translate-x-4 group-hover:translate-x-0 transform text-right">
+              <h3 class="font-serif tracking-widest text-lg mb-1">Boundary Flow</h3>
+              <p class="text-xs tracking-widest text-[#5f8f92] uppercase">Visual Expression / 2023</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Dark Background) -->
+    <section class="py-32 md:py-48 px-8 md:px-16 lg:px-24 w-full max-w-[1440px] mx-auto bg-[#0b0b0b]">
+      <div class="reveal flex flex-col md:flex-row justify-between items-start">
+        <div class="md:w-1/3 mb-16 md:mb-0">
+          <h2 class="text-3xl tracking-[0.2em] font-light text-[#5f8f92] mb-6 uppercase text-xs relative">
+            <span class="absolute -left-12 top-2 w-8 h-[1px] bg-[#5f8f92]"></span>
+            Expertise
+          </h2>
+          <p class="font-serif text-[#e8e8e8]/60 text-sm tracking-widest leading-loose">
+            表現の解像度を高めるための<br>技術的基盤。
+          </p>
+        </div>
+        <div class="md:w-2/3 w-full">
+          <ul class="space-y-6 md:space-y-8 flex flex-col md:items-end">
+            <li class="text-2xl md:text-4xl font-light tracking-widest uppercase hover:text-[#5f8f92] transition-colors duration-500 cursor-default">Photoshop</li>
+            <li class="text-2xl md:text-4xl font-light tracking-widest uppercase hover:text-[#5f8f92] transition-colors duration-500 cursor-default">Clip Studio Paint</li>
+            <li class="text-2xl md:text-4xl font-light tracking-widest uppercase hover:text-[#5f8f92] transition-colors duration-500 cursor-default">Blender</li>
+            <li class="text-2xl md:text-4xl font-light tracking-widest uppercase hover:text-[#5f8f92] transition-colors duration-500 cursor-default">Concept Design</li>
+            <li class="text-2xl md:text-4xl font-light tracking-widest uppercase hover:text-[#5f8f92] transition-colors duration-500 cursor-default">Illustration</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-32 md:py-48 px-8 md:px-16 lg:px-24 flex w-full max-w-[1440px] mx-auto items-center justify-center min-h-[50vh] bg-[#0b0b0b]">
+      <div class="reveal text-center">
+        <p class="text-xs tracking-[0.3em] font-light text-[#879e84] mb-8 uppercase">Get in Touch</p>
+        <a href="mailto:pxyz46@icloud.com" class="text-2xl sm:text-4xl md:text-5xl lg:text-7xl font-light tracking-widest hover:text-[#5f8f92] transition-colors duration-700 relative inline-block group">
+          pxyz46@icloud.com
+          <span class="absolute -bottom-4 left-0 w-full h-[1px] bg-[#5f8f92] scale-x-0 group-hover:scale-x-100 transition-transform duration-700 origin-right group-hover:origin-left"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-8 text-center text-[#e8e8e8]/30 text-xs tracking-widest uppercase bg-[#0b0b0b]">
+      <p>&copy; <script>document.write(new Date().getFullYear())</script> Yuto Kuroki. All rights reserved.</p>
+    </footer>
+    
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Intersection Observer for Scroll Reveal Animations
+    document.addEventListener("DOMContentLoaded", () => {
+      const revealElements = document.querySelectorAll('.reveal');
+      const observer = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('active');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      revealElements.forEach(el => observer.observe(el));
+    });
+
+    // Particle Animation Canvas (Vanilla JS)
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    let width, height;
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = width;
+      canvas.height = height;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const mouse = { x: -1000, y: -1000 };
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+    });
+
+    // Initialize Particles
+    const particles = [];
+    for (let i = 0; i < 25; i++) {
+      particles.push({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.4,
+        vy: (Math.random() - 0.5) * 0.4,
+        r: Math.random() * 1.5 + 1.0,
+        color: Math.random() > 0.5 ? '#5f8f92' : '#b8945c',
+        opacity: Math.random() * 0.2 + 0.3
+      });
+    }
+
+    // Animation Loop
+    function render() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Update Particle Positions
+      particles.forEach(p => {
+        const dxMouse = mouse.x - p.x;
+        const dyMouse = mouse.y - p.y;
+        const distMouse = Math.sqrt(dxMouse * dxMouse + dyMouse * dyMouse);
+        
+        // Gentle attraction to mouse
+        if (distMouse < 250) {
+          p.vx += dxMouse * 0.00004;
+          p.vy += dyMouse * 0.00004;
+        }
+
+        // Apply friction
+        p.vx *= 0.99;
+        p.vy *= 0.99;
+
+        // Maintain minimum velocity
+        if (Math.abs(p.vx) < 0.1) p.vx += (Math.random() - 0.5) * 0.1;
+        if (Math.abs(p.vy) < 0.1) p.vy += (Math.random() - 0.5) * 0.1;
+
+        p.x += p.vx;
+        p.y += p.vy;
+
+        // Screen boundaries bounce
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+      });
+
+      // Draw Connections (Lines)
+      for (let i = 0; i < particles.length; i++) {
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+
+          // Connect if particles are close enough
+          if (dist < 150) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(135, 158, 132, ${0.12 * (1 - dist / 150)})`;
+            ctx.lineWidth = 0.5;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+
+      // Draw Particles (Circles)
+      particles.forEach(p => {
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.opacity;
+        ctx.fill();
+        ctx.globalAlpha = 1.0;
+      });
+
+      requestAnimationFrame(render);
+    }
+    render();
+  </script>
+</body>
+</html>
